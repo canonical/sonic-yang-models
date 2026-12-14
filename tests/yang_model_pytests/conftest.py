@@ -1,6 +1,8 @@
 import os
 import pytest
-import libyang as ly
+# libyang is intentionally not a declared test dependency yet (see setup.cfg);
+# skip these tests when it is absent instead of failing collection
+ly = pytest.importorskip("libyang")
 from json import dumps
 from glob import glob
 

@@ -1,6 +1,10 @@
 # This script is used to
 
-import libyang as ly
+import pytest
+
+# libyang is intentionally not a declared test dependency yet (see setup.cfg);
+# skip these tests when it is absent instead of failing collection
+ly = pytest.importorskip("libyang")
 import logging
 import argparse
 import sys

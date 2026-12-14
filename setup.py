@@ -5,6 +5,7 @@ import jinja2
 import sys
 from setuptools import setup, find_packages
 from setuptools.command.build_py import build_py
+from setuptools.command.build import build
 
 # read me
 with open('README.rst') as readme_file:
@@ -263,6 +264,12 @@ class my_build_py(build_py):
 
         build_py.run(self)
 
+class my_build(build):
+    # The wheel ships no Python packages, so setuptools would skip build_py,
+    # which is where the yang-templates are rendered; always run it.
+    sub_commands = [('build_py', lambda self: True)] + \
+        [c for c in build.sub_commands if c[0] != 'build_py']
+
 setup(
     author="lnos-coders",
     author_email='lnos-coders@linkedin.com',
@@ -285,27 +292,13 @@ setup(
     long_description=readme + '\n\n',
     install_requires = [
     ],
-    tests_require = [
-        'pytest',
-        'ijson>=3.2.3'
-    ],
-    setup_requires = [
-        'pytest-runner',
-        'wheel'
-    ],
-    extras_require = {
-        "testing": [
-            'pytest',
-            'ijson>=3.2.3'
-        ],
-    },
     include_package_data=True,
     keywords='sonic-yang-models',
     name='sonic-yang-models',
     py_modules=[],
-    packages=find_packages(),
+    packages=find_packages(exclude=['tests', 'tests.*']),
     version='1.0',
-    cmdclass={'build_py': my_build_py},
+    cmdclass={'build_py': my_build_py, 'build': my_build},
     data_files=[
         ('yang-models', ['./yang-models/'+y for y in yang_files]),
         ('cvlyang-models', ['./cvlyang-models/'+y for y in yang_files]),

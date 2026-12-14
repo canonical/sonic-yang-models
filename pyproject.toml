@@ -1,0 +1,4 @@
+[build-system]
+# setup.py renders yang-templates/*.yang.j2 with jinja2 at build time
+requires = ["setuptools", "wheel", "jinja2"]
+build-backend = "setuptools.build_meta"

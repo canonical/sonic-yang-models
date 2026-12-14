@@ -7,7 +7,11 @@ test guards against that class of regression for all sonic-* models."""
 import os
 from glob import glob
 
-import libyang as ly
+import pytest
+
+# libyang is intentionally not a declared test dependency yet (see setup.cfg);
+# skip these tests when it is absent instead of failing collection
+ly = pytest.importorskip("libyang")
 
 
 def _is_event_schema(snode):
