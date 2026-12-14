@@ -299,8 +299,8 @@ setup(
     version='1.0',
     cmdclass={'build_py': my_build_py, 'build': my_build},
     data_files=[
-        ('yang-models', ['./yang-models/'+y for y in yang_files]),
-        ('cvlyang-models', ['./cvlyang-models/'+y for y in yang_files]),
+        ('share/sonic-yang-models/yang-models', ['./yang-models/'+y for y in yang_files]),
+        ('share/sonic-yang-models/cvlyang-models', ['./cvlyang-models/'+y for y in yang_files]),
     ],
     zip_safe=False,
 )
