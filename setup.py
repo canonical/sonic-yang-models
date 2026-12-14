@@ -265,8 +265,7 @@ class my_build_py(build_py):
         build_py.run(self)
 
 class my_build(build):
-    # The wheel ships no Python packages, so setuptools would skip build_py,
-    # which is where the yang-templates are rendered; always run it.
+    # Always run `build_py` step
     sub_commands = [('build_py', lambda self: True)] + \
         [c for c in build.sub_commands if c[0] != 'build_py']
 
